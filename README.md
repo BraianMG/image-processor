@@ -8,6 +8,12 @@ This service resizes images to 1024px and 800px using the Sharp library.
 2. Make sure you have `Docker` and `Docker Compose` installed on your computer.
 3. In the project root, run the following command to build and launch the containers: `docker compose up -d --build`
 
+### Test with Postman
+
+1. Postman collection: [API Documentation.postman_collection.json](docs/API%20Documentation.postman_collection.json)
+2. Development environment: [Development.postman_environment.json](docs/Development.postman_environment.json)
+
+
 ## For development
 
 Create an `.env` file based on the `.env.example` file and adjust the variables as needed.
