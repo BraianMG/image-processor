@@ -1,0 +1,27 @@
+services:
+  database:
+    container_name: image-processor-database
+    image: mongo:8
+    restart: always
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${DB_USERNAME}
+      MONGO_INITDB_ROOT_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - ${DB_PORT}:${DB_PORT}
+    volumes:
+      - mongo_data:/data/db
+
+  api:
+    container_name: image-processor-api
+    build: .
+    image: braianmg/image-processor-api
+    ports:
+      - ${PORT}:${PORT}
+    env_file:
+      - .env
+    depends_on:
+      - database
+
+volumes:
+  mongo_data:
+    name: image-processor-mongo-data
