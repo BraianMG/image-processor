@@ -1,17 +1,17 @@
+import { TaskStatus } from '../enums/task.enum';
 import { Image } from './image.entity';
-
-export type TaskStatus = 'pending' | 'completed' | 'failed';
 
 export class Task {
   readonly id?: string;
+  readonly originalPath: string;
   status: TaskStatus;
-  images: Image[] = [];
   price: number;
-  createdAt: Date;
-  updatedAt: Date;
+  images: Image[] = [];
+  readonly createdAt?: Date;
+  readonly updatedAt?: Date;
 
   constructor(
-    readonly originalPath: string,
+    originalPath: string,
     price: number,
     props?: {
       id?: string;
@@ -22,21 +22,20 @@ export class Task {
     },
   ) {
     this.id = props?.id;
-    this.status = props?.status ?? 'pending';
-    this.images = props?.images ?? [];
+    this.originalPath = originalPath;
+    this.status = props?.status ?? TaskStatus.PENDING;
     this.price = price;
-    this.createdAt = props?.createdAt ?? new Date();
-    this.updatedAt = props?.updatedAt ?? new Date();
+    this.images = props?.images ?? [];
+    this.createdAt = props?.createdAt;
+    this.updatedAt = props?.updatedAt;
   }
 
   markCompleted(images: Image[]) {
-    this.status = 'completed';
+    this.status = TaskStatus.COMPLETED;
     this.images = images;
-    this.updatedAt = new Date();
   }
 
   markFailed() {
-    this.status = 'failed';
-    this.updatedAt = new Date();
+    this.status = TaskStatus.FAILED;
   }
 }

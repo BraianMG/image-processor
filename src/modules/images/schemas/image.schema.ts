@@ -13,6 +13,12 @@ export class Image {
 
   @Prop({ required: true })
   md5: string;
+
+  @Prop()
+  createdAt: Date;
+
+  @Prop()
+  updatedAt: Date;
 }
 
 export const ImageSchema = SchemaFactory.createForClass(Image);
