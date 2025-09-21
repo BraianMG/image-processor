@@ -29,6 +29,7 @@ RUN \
 
 FROM base AS runner
 WORKDIR /app
+ENV OUTPUT_DIR=output
 
 RUN addgroup --system --gid 1001 nodejs
 RUN adduser --system --uid 1001 nestjs
@@ -36,6 +37,10 @@ RUN adduser --system --uid 1001 nestjs
 COPY --from=builder /app/dist ./dist
 COPY --from=builder /app/node_modules ./node_modules
 COPY --from=builder /app/package.json ./
+
+
+# Create the output directory and give permissions to the user
+RUN mkdir -p /app/${OUTPUT_DIR} && chown -R nestjs:nodejs /app
 
 USER nestjs
 
