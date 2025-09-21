@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
-import { Model } from 'mongoose';
+import mongoose, { Model } from 'mongoose';
 import { Task as TaskEntity } from '../../../core/entities/task.entity';
 import { TaskRepository } from '../../../core/repositories/task.repository';
 import { Task as TaskSchema } from '../schemas/task.schema';
@@ -34,7 +34,10 @@ export class MongooseTaskRepository implements TaskRepository {
   }
 
   async findById(taskId: string): Promise<TaskEntity | null> {
-    const task = await this.taskModel.findById(taskId).lean();
+    const task = await this.taskModel
+      .findById(taskId)
+      .populate('images')
+      .lean();
     if (!task) return null;
 
     const { originalPath, price, _id, status, images, createdAt, updatedAt } =
@@ -50,13 +53,15 @@ export class MongooseTaskRepository implements TaskRepository {
     });
   }
 
-  async update(task: TaskEntity): Promise<TaskEntity> {
+  async update(task: Partial<TaskEntity>): Promise<TaskEntity> {
+    const { images: newImages } = task;
     const taskUpdated = await this.taskModel.findByIdAndUpdate(
       task.id,
       {
-        status: task.status,
-        images: task.images,
-        updatedAt: task.updatedAt,
+        ...task,
+        images: newImages?.map(
+          (image) => new mongoose.Types.ObjectId(image.id),
+        ),
       },
       { new: true },
     );

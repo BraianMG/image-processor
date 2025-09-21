@@ -2,6 +2,7 @@ import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { MongooseModule } from '@nestjs/mongoose';
 import { HealthModule } from './modules/health/health.module';
+import { ImageProcessorModule } from './modules/image-processor/image-processor.module';
 import { ImagesModule } from './modules/images/images.module';
 import { TasksModule } from './modules/tasks/tasks.module';
 
@@ -14,6 +15,7 @@ import { TasksModule } from './modules/tasks/tasks.module';
     HealthModule,
     TasksModule,
     ImagesModule,
+    ImageProcessorModule,
   ],
   controllers: [],
   providers: [],

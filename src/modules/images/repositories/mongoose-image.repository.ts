@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
-import { Image as ImageEntity } from 'src/core/entities/image.entity';
+import { Image as ImageEntity } from '../../../core/entities/image.entity';
 import { ImageRepository } from '../../../core/repositories/image.repository';
 import { Image as ImageSchema } from '../schemas/image.schema';
 
