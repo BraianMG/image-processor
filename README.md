@@ -2,6 +2,37 @@
 
 This service resizes images to 1024px and 800px using the Sharp library.
 
+## Architecture
+
+A modular, layer-oriented architecture is implemented. Entities are decoupled so that they do not depend on the persistence layer (database type) or the method of accessing it (ORM, driver, client, etc.).
+
+### Modules
+
+- App: The root module that imports and configures both the general API and the other modules.
+- Health: The module for checking the application's status.
+- Tasks: The module that encapsulates everything needed to manage tasks.
+- Images: The module that encapsulates everything needed to manage images.
+- Image Processor: The specialized module that encapsulates everything needed to process images.
+
+### Layers
+
+- Controller: Handles HTTP requests and responses.
+- Service: Contains business logic.
+- Repository: Handles interaction with the persistence layer.
+
+### Technologies
+
+- Node.js
+- NestJS
+- TypeScript
+- Mongoose
+- MongoDB
+- Jest
+- Sharp
+- Supertest
+- Docker
+- Docker Compose
+
 ## Quick Start
 
 1. Create an `.env` file based on the `.env.example` file and adjust the variables as needed.
